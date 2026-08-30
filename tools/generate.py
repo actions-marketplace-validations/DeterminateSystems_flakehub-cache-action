@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 
 import json
-from pprint import pprint
 import sys
+from pprint import pprint
 
 
 def eprintln(line):
     print(line, file=sys.stderr)
+
+
+def sanitize_cell(s):
+    """Collapse whitespace runs (including newlines) and escape pipes."""
+    return " ".join(str(s).split()).replace("|", "\\|")
 
 
 def make_inputs_table(inputs):
@@ -19,7 +24,7 @@ def make_inputs_table(inputs):
         rows.append(
             [
                 f"`{input_name}`",
-                input_options["description"],
+                sanitize_cell(input_options["description"]),
                 "📍" if required else "",
                 f"`{default}`" if default is not None else "",
             ]
@@ -66,6 +71,8 @@ keep_inputs = [
     "source-revision",
     "source-tag",
     "source-url",
+    "source-checksums-url",
+    "source-checksums-sha256",
     # debugging
     "flakehub-cache-server",
     "flakehub-api-server",
@@ -189,7 +196,7 @@ table = make_inputs_table(result["inputs"])
 
 print("Resulting action:")
 print(json.dumps(result, indent=4))
-print("")
+print()
 print("Readme table:")
 print(table)
 
@@ -214,7 +221,6 @@ with open(readme_template) as fp:
         faults.append(
             f"Replacement template marker `{readme_checkout_action_tag_marker}` is not present in {readme_template}."
         )
-        readme_checkout_action_tag_marker
 
 if len(faults) > 0:
     eprintln("Faults preventing saves:")

@@ -52,7 +52,7 @@
         "source-revision": {
             "description": "The revision of `nix-magic-nix-cache` to use. Conflicts with all other `source-*` options.",
             "required": false,
-            "default": "628eb144863e65824c8463d70b118f98a09e9590"
+            "default": "03659f4394aec2317771e29041ef266669e2ee12"
         },
         "source-tag": {
             "description": "The tag of `magic-nix-cache` to use. Conflicts with all other `source-*` options.",
@@ -60,6 +60,14 @@
         },
         "source-url": {
             "description": "A URL pointing to a `magic-nix-cache` binary. Overrides all other `source-*` options.",
+            "required": false
+        },
+        "source-checksums-url": {
+            "description": "URL of a `shasum`-format checksums file listing the SHA-256 of each artifact. Used together\nwith `source-checksums-sha256` to verify the downloaded installer.\n",
+            "required": false
+        },
+        "source-checksums-sha256": {
+            "description": "Pinned SHA-256 (hex) of the file served at `source-checksums-url`. Must be set together with\n`source-checksums-url`.\n",
             "required": false
         },
         "flakehub-cache-server": {
@@ -80,7 +88,7 @@
         "using": "composite",
         "steps": [
             {
-                "uses": "DeterminateSystems/magic-nix-cache-action@1828eb4e5414b8dfe36daae53ea3e4b8c3fdec7a",
+                "uses": "DeterminateSystems/magic-nix-cache-action@55718cd9ebf1737a061487d5ada21abf31e99a98",
                 "with": {
                     "use-gha-cache": "${{ inputs.use-gha-cache }}",
                     "flakehub-flake-name": "${{ inputs.flakehub-flake-name }}",
@@ -95,6 +103,8 @@
                     "source-revision": "${{ inputs.source-revision }}",
                     "source-tag": "${{ inputs.source-tag }}",
                     "source-url": "${{ inputs.source-url }}",
+                    "source-checksums-url": "${{ inputs.source-checksums-url }}",
+                    "source-checksums-sha256": "${{ inputs.source-checksums-sha256 }}",
                     "flakehub-cache-server": "${{ inputs.flakehub-cache-server }}",
                     "flakehub-api-server": "${{ inputs.flakehub-api-server }}",
                     "_internal-strict-mode": "${{ inputs._internal-strict-mode }}",
